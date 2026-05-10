@@ -86,3 +86,18 @@ In a private repository, the pipeline can be extended to:
 ## Status
 
 Portfolio/demo project. Sanitized for public indexing and technical review.
+
+---
+
+## Author / Public Links
+
+**Oleh Klimov** — IT / Telecom Engineer, VoIP / SIP / Asterisk / Network Automation
+
+Public profiles and related project collections:
+
+- GitLab public examples: https://gitlab.com/public-examples-all
+- LinkedIn profile: https://www.linkedin.com/in/oleh-klimov-it-telecom
+- Personal portfolio page: https://oklimov.asuscomm.com/
+
+This repository is part of my public portfolio with sanitized examples of telecom, VoIP and infrastructure automation projects.
+
