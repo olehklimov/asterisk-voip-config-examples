@@ -1,0 +1,44 @@
+# Public demo pipeline for the sanitized Asterisk Helpdesk project.
+# This pipeline intentionally does not deploy to production.
+
+stages:
+  - validate
+  - security
+  - package
+
+variables:
+  ASTERISK_CONFIG_DIR: "configs/asterisk"
+
+validate:asterisk-configs:
+  stage: validate
+  script:
+    - echo "Validating public Asterisk configuration structure..."
+    - test -d "$ASTERISK_CONFIG_DIR"
+    - test -f "$ASTERISK_CONFIG_DIR/sip.conf"
+    - test -f "$ASTERISK_CONFIG_DIR/extensions.conf"
+    - test -f "$ASTERISK_CONFIG_DIR/iax.conf"
+    - test -f "$ASTERISK_CONFIG_DIR/queues.conf"
+    - test -f "$ASTERISK_CONFIG_DIR/queuerules.conf"
+    - test -f "$ASTERISK_CONFIG_DIR/iaxprov.conf"
+    - echo "Configuration files are present."
+
+security:public-safety-scan:
+  stage: security
+  script:
+    - echo "Checking for private infrastructure leftovers..."
+    - '! grep -RInE "10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.|10\.255|@ird|CHANGE-ME|mycompany\.local" README.md SECURITY.md docs configs'
+    - echo "Checking for hardcoded production-style SIP secrets..."
+    - '! grep -RInE "^\s*secret\s*=\s*[^C#;[:space:]]" configs/asterisk/*.conf'
+    - echo "Public-safety scan passed."
+
+package:review-artifact:
+  stage: package
+  script:
+    - echo "Creating review artifact..."
+    - tar -czf helpdesk-asterisk-public.tar.gz README.md SECURITY.md docs configs .gitignore .gitlab-ci.yml
+    - echo "Artifact created. No deployment was performed."
+  artifacts:
+    name: "helpdesk-asterisk-public-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - helpdesk-asterisk-public.tar.gz
+    expire_in: 7 days

@@ -1,0 +1,40 @@
+# Local environment and secrets
+.env
+.env.*
+*.local
+config.local.*
+secrets.*
+*.key
+*.pem
+*.crt
+*.p12
+*.kdbx
+
+# Runtime / generated data
+*.log
+*.pid
+*.tmp
+*.bak
+*.swp
+.DS_Store
+
+# Asterisk runtime data and recordings
+monitor/
+recordings/
+spool/
+*.wav
+*.mp3
+*.gsm
+*.call
+
+# Archives and dumps
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.sql
+*.dump
+
+# Editor directories
+.vscode/
+.idea/
